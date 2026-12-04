@@ -36,8 +36,8 @@
 #resume-entry(
   title: "Lập trình viên Fullstack — Verified, Nền tảng Xác minh Người yêu cầu Bồi thường",
   location: "Evolit Labs",
-  date: "10/2026 - Hiện tại",
-  description: "Dự án cho khách hàng là một công ty xử lý yêu cầu bồi thường tại Mỹ · lập trình viên chính, ~90% số commit",
+  date: "10/2026 - Nay",
+  description: "Dự án cho một công ty xử lý yêu cầu bồi thường tại Mỹ · lập trình viên chính, ~90% số commit",
 )
 
 #resume-item[
@@ -149,7 +149,7 @@
 #resume-entry(
   title: "Portfolio Cá nhân",
   location: "Dự án cá nhân",
-  date: "03/2026 - Hiện tại",
+  date: "03/2026 - Nay",
 )
 
 #resume-item[
