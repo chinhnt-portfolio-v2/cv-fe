@@ -1,5 +1,8 @@
 #import "@preview/modern-cv:0.9.0": *
 
+// Icons are private-use characters. Most exist only in the solid font, which the template does not ask for.
+#show regex("\p{Co}"): set text(font: ("Font Awesome 7 Free Solid", "Font Awesome 7 Brands"))
+
 #show: resume.with(
   author: (
     firstname: "Nguyễn Thế",
@@ -28,10 +31,25 @@
 = Giới Thiệu
 
 #resume-item[
-  Lập trình viên Fullstack với hơn 4 năm kinh nghiệm xây dựng ứng dụng web có khả năng mở rộng. Làm việc với Java Spring Boot và TypeScript (Hono, Node.js) ở backend, React/TypeScript ở frontend. Từ năm 2026 xây dựng các sản phẩm serverless trên AWS (Lambda, SQS, SNS, RDS) với infrastructure as code (Terraform, AWS CDK) cho khách hàng Úc và quốc tế. Có kinh nghiệm với hệ thống nhắn tin (Kafka, RabbitMQ, SQS/SNS) và giao tiếp thời gian thực (WebSocket). Hằng ngày làm việc theo quy trình spec-driven có AI hỗ trợ, với Claude Code và OpenSpec.
+  Lập trình viên Fullstack với hơn 5 năm làm việc toàn thời gian xây dựng ứng dụng web có khả năng mở rộng, và 8–9 năm kinh nghiệm lập trình. Làm việc với Java Spring Boot và TypeScript (Hono, Node.js) ở backend, React/TypeScript ở frontend. Từ năm 2026 xây dựng các sản phẩm serverless trên AWS (Lambda, SQS, SNS, RDS) với infrastructure as code (Terraform, AWS CDK) cho khách hàng Úc và quốc tế. Có kinh nghiệm với hệ thống nhắn tin (Kafka, RabbitMQ, SQS/SNS) và giao tiếp thời gian thực (WebSocket). Hằng ngày làm việc theo quy trình spec-driven có AI hỗ trợ, với Claude Code và OpenSpec.
 ]
 
 = Kinh Nghiệm
+
+#resume-entry(
+  title: "Lập trình viên Fullstack — Hệ thống Đặt lịch và Thanh toán cho Hộ kinh doanh",
+  location: "Evolit Labs",
+  date: "11/2026 - Nay",
+  description: "Đặt lịch kèm thanh toán trực tuyến · Stripe, Resend, AWS, Neon",
+)
+
+#resume-item[
+  - Thiết kế luồng đặt lịch và thanh toán trên Stripe Connect: giữ tiền trên thẻ trước, chốt chỗ bằng một thao tác atomic trong PostgreSQL, sau đó mới thu tiền, nên khách không giành được chỗ sẽ không bị trừ tiền.
+  - Kiểm chứng dưới tải: 50 kết nối cùng tranh một chỗ, lặp lại 1.000 lần (50.000 lượt), không có lượt đặt trùng nào, phân vị 95 là 7,3 ms trên database local.
+  - Chạy 1.000 lượt thanh toán qua Stripe test mode (10 khách cùng trả tiền cho một chỗ, 100 vòng): vòng nào cũng chỉ có đúng một giao dịch được thu và chín khoản giữ thẻ được hủy.
+  - Thiết kế chịu lỗi: bước chốt thanh toán idempotent, tiến trình tự xử lý các thanh toán bị gián đoạn, transactional outbox gửi lại email Resend và cập nhật Stripe trong 24 giờ, webhook Stripe được kiểm tra chữ ký và chỉ lưu mỗi sự kiện một lần.
+  - Xây dựng Hono API trên AWS Lambda với Neon PostgreSQL và row-level security, cùng portal cho quản trị viên và cho hộ kinh doanh, hạ tầng quản lý bằng Terraform.
+]
 
 #resume-entry(
   title: "Lập trình viên Fullstack — Verified, Nền tảng Xác minh Người yêu cầu Bồi thường",
@@ -64,29 +82,19 @@
 ]
 
 #resume-entry(
-  title: "Lập trình viên Fullstack — Nền tảng Vận hành Yêu cầu Bồi thường Pháp lý",
+  title: "Lập trình viên Fullstack — Nền tảng Hồ sơ Bồi thường và Giám định Y khoa",
   location: "Evolit Labs",
-  date: "06/2026 - 10/2026",
-  description: "Dự án cho khách hàng là một công ty xử lý yêu cầu bồi thường tại Mỹ",
+  date: "05/2026 - 10/2026",
+  description: "Dự án cho khách hàng · hơn 100 nhân viên vận hành sử dụng",
 )
 
 #resume-item[
-  - Đồng bộ Zoho CRM và WorkDrive vào một bản mirror hồ sơ trên PostgreSQL qua webhook có xác thực, backfill định kỳ và SQS worker; bổ sung kho audit log trên DynamoDB và runbook đối soát.
+  - Đồng bộ Zoho CRM và WorkDrive vào bản mirror hơn 32.000 hồ sơ trên PostgreSQL qua webhook có xác thực, backfill định kỳ và SQS worker, kèm audit log trên DynamoDB và runbook đối soát.
+  - Thay một tiến trình quét chạy khoảng 6 giờ mỗi đêm bằng tính năng xuất danh mục file lấy trực tiếp từ bản mirror.
   - Xây dựng trang quản trị vận hành (bảng hồ sơ, màn hình tài liệu, biểu đồ tổng quan hợp đồng) bằng React Router và Hono BFF, với VPC và RDS được dựng qua các Terraform module tái sử dụng.
-  - Tích hợp nhà cung cấp hồ sơ y tế bên ngoài: webhook nhận về trên custom domain, lưu hồ sơ vào WorkDrive theo cơ chế idempotent, và ghi trạng thái ngược về CRM.
-  - Chuyển nền tảng back office từ Next.js/tRPC sang Hono API và React Router SPA với xác thực Cognito, triển khai bằng AWS CDK.
-]
-
-#resume-entry(
-  title: "Lập trình viên Fullstack — Nền tảng Giám định Y khoa Pháp lý",
-  location: "Evolit Labs",
-  date: "05/2026 - 06/2026",
-  description: "Dự án cho khách hàng, các portal Next.js và back office",
-)
-
-#resume-item[
-  - Xây dựng dashboard phân tích các ca giám định (Recharts) dựa trên một metrics service có TTL cache và partial index.
-  - Thiết kế schema giá và engine xác định giá tính phí, có fixture test và audit log trong transaction; chuyển các primitive DataTable và Table vào thư viện UI dùng chung.
+  - Tích hợp nhà cung cấp hồ sơ y tế bên ngoài: webhook nhận về, lưu hồ sơ vào WorkDrive theo cơ chế idempotent, và ghi trạng thái ngược về CRM.
+  - Chuyển back office từ Next.js/tRPC sang Hono API và React Router SPA, xác thực Cognito, triển khai bằng CDK.
+  - Xây dựng dashboard phân tích các ca giám định (Recharts, TTL cache, partial index) và engine xác định giá tính phí, có fixture test và audit log trong transaction.
 ]
 
 #resume-entry(
@@ -101,16 +109,15 @@
 ]
 
 #resume-entry(
-  title: "Lập trình viên Fullstack — Sapo GO",
+  title: "Frontend Lead — Sapo GO",
   location: "Công ty Cổ phần Công nghệ Sapo",
-  date: "07/2022 - 05/2026",
+  date: "12/2025 - 05/2026",
+  description: "30.000+ cửa hàng mỗi năm · 10.000+ cửa hàng mỗi ngày · 5.000+ lượt truy cập đồng thời",
 )
 
 #resume-item[
-  - Dẫn dắt migration frontend từ đầu đến cuối: Node 14 → 18, React 16 → 18 (cải thiện hiệu suất build 40%, đưa dự án về đúng phiên bản LTS hiện tại).
-  - Xây dựng tính năng Kênh Mạng Xã Hội cho người bán trên Facebook, Instagram và Zalo — bao gồm chat trực tiếp, đồng bộ tồn kho, kịch bản nhắn tin tự động và bảng điều khiển phân tích (Kafka + WebSocket để cập nhật thời gian thực).
-  - Phát triển và duy trì các API backend bằng Java Spring Boot; quản lý frontend bằng ReactJS và Redux state.
-  - Tích hợp Sentry để giám sát lỗi thời gian thực và theo dõi hiệu suất — giúp xác định nguyên nhân gốc nhanh hơn và rút ngắn thời gian xử lý bug.
+  - Dẫn dắt frontend của Sapo GO, phụ trách review sản phẩm về chất lượng và trải nghiệm người dùng.
+  - Chịu trách nhiệm giữ cho web mượt mà với hơn 10.000 cửa hàng mỗi ngày và 5.000 lượt truy cập đồng thời.
 ]
 
 #resume-entry(
@@ -125,6 +132,19 @@
 ]
 
 #resume-entry(
+  title: "Lập trình viên Fullstack — Sapo GO",
+  location: "Công ty Cổ phần Công nghệ Sapo",
+  date: "10/2021 - 11/2025",
+)
+
+#resume-item[
+  - Dẫn dắt migration frontend từ đầu đến cuối: Node 14 → 18, React 16 → 18 (cải thiện hiệu suất build 40%, đưa dự án về đúng phiên bản LTS hiện tại).
+  - Xây dựng tính năng Kênh Mạng Xã Hội cho người bán trên Facebook, Instagram và Zalo — bao gồm chat trực tiếp, đồng bộ tồn kho, kịch bản nhắn tin tự động và bảng điều khiển phân tích (Kafka + WebSocket để cập nhật thời gian thực).
+  - Phát triển và duy trì các API backend bằng Java Spring Boot; quản lý frontend bằng ReactJS và Redux state.
+  - Tích hợp Sentry để giám sát lỗi thời gian thực và theo dõi hiệu suất — giúp xác định nguyên nhân gốc nhanh hơn và rút ngắn thời gian xử lý bug.
+]
+
+#resume-entry(
   title: "Lập trình viên Frontend — Sapo Social Mobile",
   location: "Công ty Cổ phần Công nghệ Sapo",
   date: "01/2025 - 06/2025",
@@ -134,6 +154,7 @@
   - Xây dựng giao diện ứng dụng di động bằng React Native và tích hợp REST API cho Sapo Social Channel, phục vụ hàng nghìn người bán trên mạng xã hội vận hành ngay trên thiết bị di động.
 ]
 
+#block(breakable: false)[
 #resume-entry(
   title: "Lập trình viên Frontend — Facebook Shopping",
   location: "Công ty Cổ phần Công nghệ Sapo",
@@ -143,19 +164,34 @@
 #resume-item[
   - Phát triển giao diện Facebook Catalog và Facebook Live Shopping bằng TypeScript, được tích hợp vào hệ sinh thái nền tảng Sapo.
 ]
+]
+
+#block(breakable: false)[
+#resume-entry(
+  title: "Lập trình viên Độc lập — Công cụ Mod Game (Plants vs. Zombies Heroes)",
+  location: "Tự kinh doanh",
+  date: "2017 - 2019",
+)
+
+#resume-item[
+  - Tự học reverse engineering để phân tích cách một game online đang vận hành lưu trữ và xử lý dữ liệu.
+  - Xây dựng và bán phần mềm mod chỉnh sửa trực tiếp dữ liệu trong game đang chạy cho hàng trăm khách hàng trên khắp thế giới.
+]
+]
 
 = Dự Án
 
 #resume-entry(
-  title: "Portfolio Cá nhân",
+  title: "Portfolio Cá nhân và Ứng dụng Ví",
   location: "Dự án cá nhân",
   date: "03/2026 - Nay",
 )
 
 #resume-item[
-  - Xây dựng và ship portfolio production-ready sử dụng workflow tăng cường AI — điều phối BMAD agents + Claude Code xuyên suốt SDLC (spec, implementation, tests, CI/CD).
-  - Backend: Spring Boot (GCP Cloud Run) + Frontend: React/TypeScript (Vercel); WebSocket cho giao diện thời gian thực; PostgreSQL để lưu trữ dữ liệu.
-  - 222 test pass; CI/CD pipeline live ngày thứ 13.
+  - Xây dựng và vận hành một nền tảng cá nhân trong một Nx monorepo với workflow có AI hỗ trợ (Claude Code): trang portfolio này, ứng dụng ví và một game bracket âm nhạc.
+  - Chuyển backend từ Spring Boot sang Hono API trên AWS Lambda với libSQL (Turso) và Drizzle ORM; các ứng dụng React/TypeScript được phục vụ từ S3 và CloudFront, hạ tầng quản lý bằng Terraform.
+  - Ứng dụng ví: chuyển tiền dạng atomic, trả nợ và dự báo số dư theo ngày.
+  - Hơn 640 test tự động; GitHub Actions deploy lên AWS không cần lưu khóa (OIDC).
 ]
 
 #resume-entry(
@@ -177,13 +213,13 @@
     "Ngôn ngữ lập trình": ("TypeScript", "Java", "JavaScript", "Python", "SQL"),
     "Frontend": ("ReactJS", "React Router", "Next.js", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Redux", "React Native", "i18next"),
     "Backend": ("Hono (Zod", "OpenAPI)", "Spring Boot", "NodeJS", "REST APIs", "WebSocket"),
-    "Cơ sở dữ liệu": ("PostgreSQL (row-level security)", "Drizzle ORM", "DynamoDB", "MySQL", "MongoDB"),
+    "Cơ sở dữ liệu": ("PostgreSQL (row-level security)", "Neon", "Drizzle ORM", "DynamoDB", "MySQL", "MongoDB"),
     "Cloud": ("AWS Lambda", "API Gateway", "CloudFront", "S3", "SQS", "SNS", "SES", "RDS", "Cognito", "Secrets Manager"),
     "DevOps": ("Terraform", "AWS CDK", "Docker", "GitHub Actions", "Nx monorepo", "pnpm", "nginx"),
     "Xác thực": ("Auth0", "Clerk", "AWS Cognito"),
     "Hệ thống nhắn tin": ("Kafka", "RabbitMQ", "AWS SQS/SNS"),
     "Testing": ("Vitest", "Playwright", "React Testing Library", "PGlite"),
-    "Tích hợp": ("Zoho CRM", "Zoho WorkDrive", "Zalo", "PaddleOCR (ONNX Runtime)"),
+    "Tích hợp": ("Stripe (Connect, webhook)", "Resend", "Zoho CRM", "Zoho WorkDrive", "Zalo", "PaddleOCR (ONNX Runtime)"),
     "Công cụ AI": ("Claude Code (skills", "hooks", "MCP)", "Cursor", "OpenSpec spec-driven development"),
   ),
 )
