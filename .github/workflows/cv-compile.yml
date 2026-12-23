@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'Nguyen-The-Chinh-CV-*.typ'
+      - '.github/workflows/cv-compile.yml'
   workflow_dispatch:
 
 jobs:
@@ -26,6 +27,11 @@ jobs:
           chmod +x typst-x86_64-unknown-linux-musl/typst
           sudo mv typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst
           sudo apt-get update && sudo apt-get install -y fonts-roboto fonts-dejavu-core
+          # The template draws its contact icons with Font Awesome 7; without it they render as empty boxes.
+          curl -fsSL https://github.com/FortAwesome/Font-Awesome/releases/download/7.1.0/fontawesome-free-7.1.0-desktop.zip -o fontawesome.zip
+          echo "d9776d5e9983faf5c791b2d2d579c53cc566e17963d13e3a4c01fc43dfa2dfd2  fontawesome.zip" | sha256sum -c -
+          sudo unzip -qjo fontawesome.zip '*/otfs/*.otf' -d /usr/local/share/fonts/fontawesome
+          fc-list | grep -q "Font Awesome 7 Free"
           typst --version
 
       - name: Compile EN CV
